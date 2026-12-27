@@ -1,5 +1,6 @@
 'use client'
 
+import { Show, SignInButton, UserButton } from '@clerk/nextjs'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -119,16 +120,33 @@ export function DesktopHeader({ nav }: { nav: NavItem[] }) {
           <button type="button" onClick={handleOpenSearch} className={navItemClass}>
             Search
           </button>
-          <Link
-            href="/account"
-            onMouseEnter={() => {
-              cancelClose()
-              setOpenMenu(null)
-            }}
-            className={navItemClass}
-          >
-            Account
-          </Link>
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <button
+                type="button"
+                onClick={() => {
+                  cancelClose()
+                  setOpenMenu(null)
+                }}
+                className={navItemClass}
+              >
+                Sign in
+              </button>
+            </SignInButton>
+          </Show>
+          <Show when="signed-in">
+            <Link
+              href="/account"
+              onMouseEnter={() => {
+                cancelClose()
+                setOpenMenu(null)
+              }}
+              className={navItemClass}
+            >
+              Account
+            </Link>
+            <UserButton />
+          </Show>
           <button
             type="button"
             onClick={handleOpenBag}
