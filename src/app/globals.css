@@ -1,0 +1,294 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+
+  --ease-editorial: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --primary-hover: #262626;
+  --secondary: #ececec;
+  --secondary-foreground: #000000;
+  --muted: #ececec;
+  --muted-foreground: #929292;
+  --accent: #ececec;
+  --accent-foreground: #000000;
+  --destructive: #262626;
+  --border: #eaeaea;
+  --input: #eaeaea;
+  --ring: #000000;
+  --surface: #ececec;
+  --radius: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  ::selection {
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 1px solid var(--foreground);
+    outline-offset: 3px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* 12px uppercase label used for navigation, categories and eyebrows */
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Drawers & bottom sheets (Radix Dialog panels)                              */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background-color: rgb(0 0 0 / 0.32);
+  }
+
+  .drawer-panel {
+    position: fixed;
+    z-index: 61;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  .drawer-panel[data-layout='bottom'],
+  .drawer-panel[data-layout='responsive'],
+  .drawer-panel[data-layout='modal'] {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-height: 88vh;
+    max-height: 88dvh;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 1024px) {
+    .drawer-panel[data-layout='responsive'] {
+      top: 0;
+      bottom: 0;
+      left: auto;
+      right: 0;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      width: 440px;
+      border-top: 0;
+      border-left: 1px solid var(--border);
+    }
+
+    .drawer-panel[data-layout='modal'] {
+      top: 5rem;
+      bottom: auto;
+      left: 50%;
+      right: auto;
+      width: min(640px, calc(100vw - 4rem));
+      max-height: 80vh;
+      border: 1px solid var(--border);
+      translate: -50% 0;
+    }
+  }
+
+  .drawer-overlay[data-state='open'] {
+    animation: mv-fade-in 200ms var(--ease-editorial) both;
+  }
+
+  .drawer-overlay[data-state='closed'] {
+    animation: mv-fade-out 180ms var(--ease-editorial) both;
+  }
+
+  .drawer-panel[data-state='open'] {
+    animation: mv-sheet-in 220ms var(--ease-editorial) both;
+  }
+
+  .drawer-panel[data-state='closed'] {
+    animation: mv-sheet-out 180ms var(--ease-editorial) both;
+  }
+
+  @media (min-width: 1024px) {
+    .drawer-panel[data-layout='responsive'][data-state='open'] {
+      animation-name: mv-panel-in;
+    }
+
+    .drawer-panel[data-layout='responsive'][data-state='closed'] {
+      animation-name: mv-panel-out;
+    }
+
+    .drawer-panel[data-layout='modal'][data-state='open'] {
+      animation-name: mv-modal-in;
+    }
+
+    .drawer-panel[data-layout='modal'][data-state='closed'] {
+      animation-name: mv-modal-out;
+    }
+  }
+}
+
+@keyframes mv-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mv-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mv-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mv-sheet-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes mv-panel-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mv-panel-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes mv-modal-in {
+  from {
+    opacity: 0;
+    translate: -50% -8px;
+  }
+  to {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
+@keyframes mv-modal-out {
+  from {
+    opacity: 1;
+    translate: -50% 0;
+  }
+  to {
+    opacity: 0;
+    translate: -50% -8px;
+  }
+}
